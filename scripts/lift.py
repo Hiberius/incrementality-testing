@@ -308,7 +308,7 @@ def cmd_srm(args):
     if result["mismatch"]:
         print("\nSAMPLE RATIO MISMATCH. Stop. Do not read the lift.")
         print("The assignment, the logging or a filter is broken. A lift computed on a")
-        print("broken split is not wrong by a little, it is meaningless.")
+        print("broken split means nothing.")
     else:
         print("\nSplit is within chance. Safe to read the result.")
     return 1 if result["mismatch"] else 0

@@ -1,34 +1,16 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Incrementality Testing: an Agent Skill for A/B testing and causal measurement in marketing, with SRM checks, mSPRT and CUPED" src="assets/hero-dark.svg" width="100%">
-  </picture>
-</p>
+<p><a href="#install"><picture><source media="(max-width: 767px)" srcset=".github/cover-phone.webp"><img src=".github/cover.webp" width="100%" alt="Would they buy without the ad? Two shelves of shopping bags. People who saw the ad bought five, people who did not bought four. The extra bag is pink."></picture></a></p>
 
-<h1 align="center">Incrementality Testing</h1>
+# Incrementality testing: would they buy without the ad?
 
-<p align="center"><b>Causal measurement for marketing: sample ratio mismatch, an always-valid sequential test that survives daily peeking, CUPED variance reduction, sample sizing, and geo and holdout designs for channels where you cannot randomise users.</b></p>
+Ad platforms claim every sale that happens near an ad. This skill runs the test that shows which sales the ad really added, and stops you from calling a winner too early.
 
-<p align="center">
-<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-2ea44f.svg"></a>
-  <img alt="Python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-6E56CF">
-  <img alt="No network calls" src="https://img.shields.io/badge/network-never-8f9bb8">
-  <img alt="49 tests" src="https://img.shields.io/badge/tests-49%20passing-2ea44f">
-</p>
+<p><picture><source media="(max-width: 767px)" srcset=".github/steps-phone.webp"><img src=".github/steps.webp" width="100%" alt="Three steps: Show the ad to one group and leave the other one alone. It checks that the two groups are comparable. It says how many sales the ad added, and how sure it is."></picture></p>
 
-<p align="center">
-  <code>npx skills add Hiberius/incrementality-testing</code>
-</p>
+```bash
+npx skills add Hiberius/incrementality-testing
+```
 
-<p align="center">
-  <sub>Works with Claude Code, Claude Desktop, Codex, Cursor, Windsurf, OpenClaw and
-  anything else that reads a <code>SKILL.md</code>.</sub>
-</p>
-
----
-
+Works with Claude Code, Claude Desktop, Codex, Cursor and any agent that reads a `SKILL.md`. Python 3.8 or later, no dependencies, no network calls, 48 tests, MIT.
 
 ## The same data, two legal answers
 
@@ -45,7 +27,7 @@ p = 0.00787  significant
 python3 scripts/lift.py msprt --control 50120/1204 --treatment 49880/1330
 ```
 ```
-always-valid p        0.17168
+always-valid p        0.30631
 decision              keep collecting
 ```
 
@@ -55,7 +37,7 @@ daily. **Choosing the first after seeing that it is smaller is the bias itself.*
 
 Checking a fixed-horizon p-value every day and stopping the first time it dips under 0.05
 pushes the real false positive rate to around 30%. That is the main reason A/B results do
-not replicate, and it is entirely self-inflicted.
+not replicate.
 
 The test suite proves the fix: twenty peeks under a true null, 200 simulated experiments,
 false positive rate stays at 1%.
@@ -73,17 +55,9 @@ false positive rate stays at 1%.
 All of it in the standard library: normal CDF and inverse CDF, regularised incomplete
 gamma for the chi-square tail, no SciPy.
 
-
 ## How it works inside
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/diagram-light.svg">
-    <img alt="How incrementality testing works: check the split for sample ratio mismatch, then read the p-value your stop rule allows" src="assets/diagram-dark.svg" width="100%">
-  </picture>
-</p>
-
+<p><picture><source media="(max-width: 767px)" srcset=".github/how-phone.webp"><img src=".github/how.webp" width="100%" alt="Check the split, then read the p-value you are allowed to read: two arms, srm check, stop, stop rule?, fixed horizon, always valid, cuped, decision"></picture></p>
 
 ## Check the split before you read anything
 
@@ -93,16 +67,16 @@ python3 scripts/lift.py srm --arms "control=52000,treatment=48000"
 ```
 SAMPLE RATIO MISMATCH. Stop. Do not read the lift.
 The assignment, the logging or a filter is broken. A lift computed on a
-broken split is not wrong by a little, it is meaningless.
+broken split means nothing.
 ```
 
-Threshold 0.001, not 0.05. It is a smoke alarm, and a false alarm costs an hour while a
-missed one costs a decision.
+Threshold 0.001, not 0.05. A false alarm costs you an hour of checking, a missed one
+costs you the whole test.
 
 ## Free power out of data you already have
 
 ```bash
-python3 scripts/lift.py cuped experiment.csv --pre-column pre_28d --post-column post
+python3 scripts/lift.py cuped templates/experiment.example.csv --pre-column pre_28d --post-column post
 ```
 ```
 correlation pre/post       0.5340
@@ -132,46 +106,43 @@ incrementality factor = incremental conversions / platform-reported conversions
 
 A factor of 0.4 means the platform claims two and a half times what the campaign caused.
 
+## Install
 
-## Documentation
+One skill:
 
-- [`SKILL.md`](SKILL.md) — the skill itself, what the agent reads
-- [`references/experiment-design.md`](references/experiment-design.md) — unit of randomisation, deterministic assignment, power, duration, guardrails
-- [`references/reading-results.md`](references/reading-results.md) — SRM, which p-value is legal, CUPED, novelty and primacy, Simpson's paradox
-- [`references/geo-and-holdout.md`](references/geo-and-holdout.md) — geo holdout, audience holdout, ghost ads, switchback, incremental CPA
+```bash
+npx skills add Hiberius/incrementality-testing
+```
 
-
-## Related skills
-
-- **[cpa-profit-ops](https://github.com/Hiberius/cpa-profit-ops)** — the profit maths these decisions feed
-- **[competitor-ad-intelligence](https://github.com/Hiberius/competitor-ad-intelligence)** — what to test next
-- **[lead-delivery-reconciliation](https://github.com/Hiberius/lead-delivery-reconciliation)** — the outcome data your experiment should be measured on
-
-All ten in one install:
+Or all ten, from inside Claude Code:
 
 ```
 /plugin marketplace add Hiberius/hiberius-skills
 ```
 
+## Documentation
 
-## Work with me
+- [`SKILL.md`](SKILL.md): the skill itself, what the agent reads
+- [`references/experiment-design.md`](references/experiment-design.md): unit of randomisation, deterministic assignment, power, duration, guardrails
+- [`references/reading-results.md`](references/reading-results.md): SRM, which p-value is legal, CUPED, novelty and primacy, Simpson's paradox
+- [`references/geo-and-holdout.md`](references/geo-and-holdout.md): geo holdout, audience holdout, ghost ads, switchback, incremental CPA
 
-I build the systems these skills came out of: performance marketing infrastructure,
-lead pipelines, ad account tooling, internal automation, and products on the Cloudflare
-edge stack. If you need something like this built properly, I take on freelance and
-contract work.
+## Related skills
 
-**[Christian Calabro — github.com/Hiberius](https://github.com/Hiberius)**
+- **[cpa-profit-ops](https://github.com/Hiberius/cpa-profit-ops)**: the profit maths these decisions feed
+- **[competitor-ad-intelligence](https://github.com/Hiberius/competitor-ad-intelligence)**: what to test next
+- **[lead-delivery-reconciliation](https://github.com/Hiberius/lead-delivery-reconciliation)**: the outcome data your experiment should be measured on
 
-Performance marketing · media buying · TypeScript · Cloudflare Workers · Next.js · Python
+## Who makes this
 
----
+[Generation L](https://generationl.agency/?utm_source=github&utm_campaign=incrementality-testing) is a lead generation agency in València, run by Christian Calabrò, in design and marketing since 2009. We draw the ads, build the pages and write the code. We buy the ads and measure what they add.
+
+**[Get a proposal](https://generationl.agency/get-a-proposal?utm_source=github&utm_campaign=incrementality-testing)** or write to [christian@generationl.agency](mailto:christian@generationl.agency). Christian answers.
 
 ## Contributing
 
-Issues and pull requests welcome. The rule for a change to the skill itself: it has to
-be something you learned by getting it wrong once, not something you read in the docs.
+Issues and pull requests are welcome.
 
 ## License
 
-MIT. No network calls, no telemetry, no dependencies.
+MIT.
